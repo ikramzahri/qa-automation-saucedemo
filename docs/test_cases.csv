@@ -1,0 +1,23 @@
+ID,Feature,Title,Preconditions,Steps,Expected result,Priority,Automated in
+TC-LOGIN-01,Login,Valid login opens the product list,Site reachable,Log in as standard_user / secret_sauce,Products page is shown,High,tests/ui/test_login.py
+TC-LOGIN-02,Login,Locked user cannot log in,Site reachable,Log in as locked_out_user,Error: user has been locked out,High,tests/ui/test_login.py
+TC-LOGIN-03,Login,Wrong password is refused,Site reachable,Log in with a wrong password,Error: username and password do not match,High,tests/ui/test_login.py
+TC-LOGIN-04,Login,Empty username is refused,Site reachable,Leave username empty and log in,Error: Username is required,Medium,tests/ui/test_login.py
+TC-LOGIN-05,Login,Empty password is refused,Site reachable,Leave password empty and log in,Error: Password is required,Medium,tests/ui/test_login.py
+TC-INV-01,Inventory,Sort by name A-Z,Logged in,Choose Name (A to Z),Names in ascending order,Medium,tests/ui/test_inventory.py
+TC-INV-02,Inventory,Sort by name Z-A,Logged in,Choose Name (Z to A),Names in descending order,Medium,tests/ui/test_inventory.py
+TC-INV-03,Inventory,Sort by price low-high,Logged in,Choose Price (low to high),Prices in ascending order,Medium,tests/ui/test_inventory.py
+TC-INV-04,Inventory,Sort by price high-low,Logged in,Choose Price (high to low),Prices in descending order,Medium,tests/ui/test_inventory.py
+TC-INV-05,Cart,Cart badge follows add and remove,Logged in,Add 2 products then remove 1,Badge shows 2 then 1,High,tests/ui/test_inventory.py
+TC-INV-06,Inventory,Each product has its own image,Logged in as problem_user,Look at product images,6 different images,Medium,tests/ui/test_inventory.py
+TC-INV-07,Inventory,Sorting works for problem_user,Logged in as problem_user,Choose Name (Z to A),Names in descending order,Low,tests/ui/test_inventory.py
+TC-CHK-01,Checkout,End-to-end purchase,Logged in,Add 2 products; checkout; fill form; finish,Total is $39.98 and order is confirmed,High,tests/ui/test_checkout.py
+TC-CHK-02,Checkout,First name is required,Cart has items,Leave first name empty,Error: First Name is required,Medium,tests/ui/test_checkout.py
+TC-CHK-03,Checkout,Last name is required,Cart has items,Leave last name empty,Error: Last Name is required,Medium,tests/ui/test_checkout.py
+TC-CHK-04,Checkout,Postal code is required,Cart has items,Leave postal code empty,Error: Postal Code is required,Medium,tests/ui/test_checkout.py
+TC-CHK-05,Checkout,problem_user can complete checkout,Logged in as problem_user,Full checkout,Order is confirmed,High,tests/ui/test_checkout.py
+TC-API-01,Booking API,Create and read a booking,API reachable,POST /booking then GET /booking/{id},200 and same data,High,tests/api/test_booking_api.py
+TC-API-02,Booking API,Update with a token,Valid token,PUT /booking/{id} with token,200 and new price,High,tests/api/test_booking_api.py
+TC-API-03,Booking API,Update without a token is refused,Booking exists,PUT /booking/{id} without token,403 Forbidden,High,tests/api/test_booking_api.py
+TC-API-04,Booking API,Deleted booking is gone,Valid token,DELETE then GET /booking/{id},201 then 404,Medium,tests/api/test_booking_api.py
+TC-API-05,Booking API,Wrong credentials give no token,API reachable,POST /auth with a wrong password,No token in the response,Medium,tests/api/test_booking_api.py
