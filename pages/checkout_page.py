@@ -8,6 +8,7 @@ class CartPage(BasePage):
     CHECKOUT = (By.ID, "checkout")
 
     def item_count(self):
+        self.find(self.CHECKOUT)  # wait until the cart page has loaded
         return len(self.driver.find_elements(*self.CART_ITEMS))
 
     def checkout(self):
